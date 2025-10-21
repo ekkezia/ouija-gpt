@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghost Board 👻</title>
+
+    <!-- Pirata One -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .title {
+        font-family: 'Pirata One', cursive !important;
+      }
+      body {
+        background-color: #000;
+        color: white !important;
+        font-family: 'Courier New', monospace;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+      h1 {
+        color: white !important;
+        text-shadow: 0 0 10px white;
+      }
+      #response {
+        margin-top: 20px;
+        font-size: 1.2em;
+        width: 80%;
+        text-align: center;
+        min-height: 60px;
+      }
+      input {
+        background: transparent;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        border-bottom: 1px dashed white;
+        color: rgba(255, 255, 255, 0.6) !important;
+        padding: 10px;
+        width: 60%;
+        font-family: inherit;
+        margin: 5px 0;
+        font-size: 1.5rem;
+        background: rgba(0, 0, 0, 0.8);
+      }
+      button {
+        font-family: 'Pirata One', cursive !important;
+        border: none;
+        padding: 10px 20px;
+        margin-top: 10px;
+        color: white;
+        cursor: pointer;
+        background: transparent !important;
+        border: 1px solid white !important;
+        font-size: 1.5rem;
+        background: rgba(0, 0, 0, 1) !important;
+      }
+      button:hover {
+        background-color: white !important;
+        color: #000 !important;
+      }
+      button:disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+      }
+      small {
+        color: rgba(255, 255, 255, 0.6) !important;
+      }
+      #questionDiv {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 50vw;
+        height: 100dvh;
+        overflow: scroll;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      #answerDiv {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 50vw;
+        height: 100dvh;
+        overflow: scroll;
+        color: rgba(255, 255, 255, 1);
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="title">OuijaGPT</h1>
+
+    <input id="token" placeholder="Enter your Replicate token..." />
+    <small class="title">Token is stored locally (never sent elsewhere).</small>
+
+    <input
+      id="question"
+      class="title"
+      placeholder="What do you wish to know..."
+    />
+    <div>
+      <button id="connect">🔗 Connect Arduino</button>
+
+      <!-- <button id="askBtn" class="title">Ask</button> -->
+      <button id="micBtn" class="title">🔴 Speak</button>
+    </div>
+
+    <div id="questionDiv"></div>
+    <div id="answerDiv"></div>
+
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>
